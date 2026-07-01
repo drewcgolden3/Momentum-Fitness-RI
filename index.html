@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Momentum Fitness — Providence, RI | Concept Redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf5ee;
+    --cream-2:#f2e9db;
+    --terracotta:#b5583a;
+    --terracotta-dark:#8f4128;
+    --ink:#2c2620;
+    --ink-soft:#6b6155;
+    --line:#e3d6c2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--cream);color:var(--ink);font-family:'Karla',sans-serif;font-weight:400;line-height:1.65;}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:500;color:var(--ink);line-height:1.15;}
+  a{text-decoration:none;color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+  .concept-banner{background:var(--terracotta);color:#fff;text-align:center;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;padding:9px 12px;font-weight:600;}
+
+  header{padding:30px 0;}
+  nav{display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'Fraunces',serif;font-size:1.5rem;letter-spacing:0.01em;}
+  .logo em{font-style:italic;color:var(--terracotta);}
+  .nav-links{display:flex;gap:34px;font-size:0.9rem;color:var(--ink-soft);}
+  .nav-links a:hover{color:var(--terracotta);}
+  .btn{display:inline-block;background:var(--terracotta);color:#fff;padding:13px 28px;border-radius:30px;font-size:0.86rem;letter-spacing:0.02em;transition:background .2s;}
+  .btn:hover{background:var(--terracotta-dark);}
+  .btn-outline{border:1.5px solid var(--terracotta);color:var(--terracotta);padding:11.5px 26px;border-radius:30px;font-size:0.86rem;}
+  .btn-outline:hover{background:var(--terracotta);color:#fff;}
+
+  .hero{padding:70px 0 100px;}
+  .hero-grid{display:grid;grid-template-columns:1fr 0.85fr;gap:56px;align-items:center;}
+  .eyebrow{color:var(--terracotta);font-size:0.82rem;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:16px;font-weight:600;}
+  .hero h1{font-size:3.6rem;margin-bottom:20px;}
+  .hero p.lede{color:var(--ink-soft);font-size:1.08rem;max-width:460px;margin-bottom:32px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .hero-photo{
+    aspect-ratio:4/5;border-radius:16px;
+    background:
+      radial-gradient(circle at 30% 25%, rgba(181,88,58,0.35), transparent 55%),
+      linear-gradient(160deg,#e9d9c2,#cbb392 60%,#a9835d);
+    position:relative;overflow:hidden;
+  }
+  .hero-photo::before{
+    content:"";position:absolute;inset:18px;border:1.5px solid rgba(255,255,255,0.55);border-radius:10px;
+  }
+  .hero-photo .caption{position:absolute;bottom:26px;left:26px;right:26px;color:#3a2c1c;font-family:'Fraunces',serif;font-size:1.3rem;font-style:italic;}
+
+  .strip{background:var(--cream-2);padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .strip .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:0.88rem;color:var(--ink-soft);letter-spacing:0.02em;}
+  .strip b{color:var(--ink);}
+
+  section{padding:90px 0;}
+  .section-head{max-width:600px;margin:0 auto 54px;text-align:center;}
+  .section-head h2{font-size:2.4rem;}
+  .section-head p{color:var(--ink-soft);margin-top:14px;}
+
+  .programs{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .program{background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px 28px;}
+  .program .icon{width:44px;height:44px;border-radius:50%;background:var(--cream-2);display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:var(--terracotta);font-family:'Fraunces';font-size:1.2rem;}
+  .program h3{font-size:1.25rem;margin-bottom:10px;}
+  .program p{color:var(--ink-soft);font-size:0.94rem;}
+
+  .about-band{background:var(--ink);color:var(--cream);border-radius:20px;overflow:hidden;}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+  .about-copy{padding:64px;}
+  .about-copy .eyebrow{color:#e0a98c;}
+  .about-copy h2{color:#fff;font-size:2.2rem;margin-bottom:18px;}
+  .about-copy p{color:#cfc6ba;margin-bottom:16px;}
+  .owners{display:flex;gap:18px;margin-top:26px;}
+  .owner-pill{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:10px;padding:14px 20px;font-size:0.92rem;}
+  .owner-pill b{display:block;font-family:'Fraunces';font-size:1.05rem;color:#fff;}
+  .about-visual{
+    background:
+      radial-gradient(circle at 70% 30%, rgba(224,169,140,0.25), transparent 60%),
+      #201a14;
+    display:flex;align-items:center;justify-content:center;
+    padding:40px;
+  }
+  .about-visual .quote{font-family:'Fraunces';font-style:italic;font-size:1.4rem;color:#f0e6d8;text-align:center;line-height:1.5;}
+
+  .location{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+  .loc-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:38px;}
+  .loc-card .row{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line);}
+  .loc-card .row:first-child{border-top:none;}
+  .loc-card .row b{min-width:90px;color:var(--terracotta);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.04em;}
+  .map-art{
+    aspect-ratio:1/1;border-radius:14px;
+    background:
+      repeating-linear-gradient(0deg, rgba(181,88,58,0.06) 0 1px, transparent 1px 34px),
+      repeating-linear-gradient(90deg, rgba(181,88,58,0.06) 0 1px, transparent 1px 34px),
+      var(--cream-2);
+    position:relative;
+  }
+  .map-art .pin{position:absolute;top:44%;left:48%;width:22px;height:22px;background:var(--terracotta);border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 4px 10px rgba(181,88,58,0.4);}
+
+  .cta{text-align:center;padding:100px 0;}
+  .cta h2{font-size:2.8rem;margin-bottom:16px;}
+  .cta p{color:var(--ink-soft);max-width:480px;margin:0 auto 32px;}
+
+  footer{padding:40px 0;border-top:1px solid var(--line);}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:0.86rem;color:var(--ink-soft);}
+  .credit b{color:var(--terracotta);font-weight:600;}
+
+  @media(max-width:860px){
+    .hero-grid,.about-grid,.location{grid-template-columns:1fr;}
+    .hero h1{font-size:2.6rem;}
+    .programs{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    .about-copy{padding:40px;}
+    .section-head h2{font-size:1.9rem;}
+  }
+</style>
+</head>
+<body>
+
+<div class="concept-banner">Concept Design — Not the Live Momentum Fitness Site — Presented by The Switchboard Company</div>
+
+<header class="wrap">
+  <nav>
+    <div class="logo">Momentum <em>Fitness</em></div>
+    <div class="nav-links">
+      <a href="#programs">Programs</a>
+      <a href="#about">Our Studio</a>
+      <a href="#visit">Visit</a>
+    </div>
+    <a href="#visit" class="btn">Book a Session</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">East Side of Providence</div>
+      <h1>Strength Through Movement.</h1>
+      <p class="lede">A warm, private studio for personal training, semi-private sessions, and small group classes — Pilates, Barre, and TRX in a space built to feel nothing like a big-box gym.</p>
+      <div class="hero-actions">
+        <a href="#visit" class="btn">Schedule a Visit</a>
+        <a href="#programs" class="btn-outline">See Programs</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="caption">"Personalize your experience,<br>one session at a time."</div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div><b>1:1 &amp; Duo Training</b> — In person or virtual</div>
+    <div><b>Small Group Classes</b> — Core, Barre &amp; Circuit</div>
+    <div><b>East Side Providence</b> — Walk from Brown &amp; RISD</div>
+  </div>
+</div>
+
+<section id="programs">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Programs</div>
+      <h2>Find the Format That Fits You</h2>
+      <p>Every path is built around real coaching, not a crowded class floor.</p>
+    </div>
+    <div class="programs">
+      <div class="program">
+        <div class="icon">1:1</div>
+        <h3>Personal Training</h3>
+        <p>30 or 60-minute sessions, in person or virtual. Fully personalized programming, sold as single sessions or 5/10/20-packs.</p>
+      </div>
+      <div class="program">
+        <div class="icon">2x</div>
+        <h3>Semi-Private Duo</h3>
+        <p>Train with a friend and split the investment while still getting hands-on coaching, in person or virtual.</p>
+      </div>
+      <div class="program">
+        <div class="icon">GX</div>
+        <h3>Small Group Classes</h3>
+        <p>Live virtual sessions in Core &amp; Stretch, Body Weight Circuit, and Barre — 45 minutes, join from anywhere.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-band">
+      <div class="about-grid">
+        <div class="about-copy">
+          <div class="eyebrow">Meet Your Coaches</div>
+          <h2>An Unintimidating Space, Built On Purpose</h2>
+          <p>Momentum Fitness was built to feel private and personal — no crowded class floor, no judgment, just real coaching in a clean, comfortable setting on the East Side.</p>
+          <div class="owners">
+            <div class="owner-pill"><b>Michelle</b>Co-Owner &amp; Coach</div>
+            <div class="owner-pill"><b>Rob</b>Co-Owner &amp; Coach</div>
+          </div>
+        </div>
+        <div class="about-visual">
+          <div class="quote">"A clean, comfortable, and unique gym setting."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap location">
+    <div class="loc-card">
+      <div class="row"><b>Address</b><span>271-A South Main St., Providence, RI 02903</span></div>
+      <div class="row"><b>Area</b><span>East Side — walking distance from Downtown, Brown &amp; RISD</span></div>
+      <div class="row"><b>Hours</b><span>By appointment</span></div>
+      <div class="row"><b>Sessions</b><span>In-person &amp; virtual available</span></div>
+    </div>
+    <div class="map-art"><div class="pin"></div></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="eyebrow">Get Started</div>
+    <h2>Ready to Build Momentum?</h2>
+    <p>Reach out to schedule your first personal training or semi-private session.</p>
+    <a href="#" class="btn">Sign Up for Classes &amp; Training</a>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="foot-row">
+    <div>Momentum Fitness — Providence, RI</div>
+    <div class="credit">Concept design by <b>The Switchboard Company</b> · switchboardcompany.com</div>
+  </div>
+</footer>
+
+</body>
+</html>
